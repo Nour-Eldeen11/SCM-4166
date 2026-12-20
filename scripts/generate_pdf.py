@@ -297,7 +297,7 @@ def main() -> None:
         SHOTS_DIR / "01_config_seed.png",
         "Figure 1: assignment-config.json, live /health response, and initial seeded capacities returned from Service B via gRPC.",
         styles,
-        max_h=12.5 * cm,
+        max_h=9.0 * cm,
     ))
     story.append(PageBreak())
 
@@ -313,10 +313,10 @@ def main() -> None:
         SHOTS_DIR / "02_swagger_ui.png",
         "Figure 2: Live browser screenshot of FastAPI Swagger UI (/docs) showing SCM-4166 REST endpoints and security notes.",
         styles,
-        max_h=13.5 * cm,
+        max_h=9.2 * cm,
     ))
 
-    story.append(Spacer(1, 8))
+    story.append(Spacer(1, 4))
     story.append(Paragraph("4. REST CRUD &amp; Business Rule Enforcement (Task 1b)", styles["H1"]))
     story.append(Paragraph(
         "Demonstrates POST (201), GET (200), PUT/DELETE (admin), boundary enforcement at 3 active copies across titles, "
@@ -327,7 +327,7 @@ def main() -> None:
         SHOTS_DIR / "03_rest_crud_rules.png",
         "Figure 3: Live REST CRUD lifecycle, max-3-copies boundary enforcement, and unchanged resource capacities after rejections.",
         styles,
-        max_h=9.2 * cm,
+        max_h=8.2 * cm,
     ))
     story.append(PageBreak())
 
@@ -344,7 +344,7 @@ def main() -> None:
         SHOTS_DIR / "04_grpc_tests.png",
         "Figure 4: Live gRPC tests — insufficient capacity, reserve/adjust/release lifecycle, duplicate release rejection, and HTTP 503 outage safety.",
         styles,
-        max_h=10.5 * cm,
+        max_h=8.5 * cm,
     ))
 
     story.append(Paragraph("6. SOAP 1.1 Endpoint, WSDL &amp; Fault Handling (Task 3)", styles["H1"]))
@@ -358,7 +358,7 @@ def main() -> None:
         SHOTS_DIR / "05_soap_wsdl_fault.png",
         "Figure 5: WSDL check, valid SOAP 1.1 response reflecting REST state (4166-R1 remaining = 4184), and SOAP Fault for 9999-INVALID.",
         styles,
-        max_h=10.5 * cm,
+        max_h=8.5 * cm,
     ))
     story.append(PageBreak())
 
@@ -376,7 +376,7 @@ def main() -> None:
         SHOTS_DIR / "06_websocket_live.png",
         "Figure 6: Live WebSocket client session showing JWT handshake rejections, validation error, subscribe ack, and 3 real-time events.",
         styles,
-        max_h=10.8 * cm,
+        max_h=8.5 * cm,
     ))
 
     story.append(Paragraph("8. API Security: JWT Validation &amp; RBAC (Task 5)", styles["H1"]))
@@ -390,7 +390,7 @@ def main() -> None:
         SHOTS_DIR / "07_security_jwt_rbac.png",
         "Figure 7: Negative JWT validation (missing, invalid signature, expired, wrong issuer, wrong audience) and RBAC HTTP 403 checks.",
         styles,
-        max_h=10.0 * cm,
+        max_h=8.2 * cm,
     ))
     story.append(PageBreak())
 
@@ -407,7 +407,7 @@ def main() -> None:
         SHOTS_DIR / "08_pytest_ci_pipeline.png",
         "Figure 8: Execution of ci/build_test_deploy.ps1 -Version v1.0.0 -SkipDockerDeploy — Stages 1–3 passed (8/8 tests in 3.49s).",
         styles,
-        max_h=11.0 * cm,
+        max_h=9.0 * cm,
     ))
 
     story.append(Paragraph("10. Dockerfiles, Kubernetes Manifests &amp; Git History (Task 6a/6b)", styles["H1"]))
@@ -421,7 +421,7 @@ def main() -> None:
         SHOTS_DIR / "09_docker_k8s_git.png",
         "Figure 9: Dockerfile &amp; Kubernetes YAML validation, local container tool status, and clean Git repository verification.",
         styles,
-        max_h=9.6 * cm,
+        max_h=8.0 * cm,
     ))
     story.append(PageBreak())
 
