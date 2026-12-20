@@ -452,15 +452,15 @@ def main() -> None:
     story.append(Paragraph(docker_cmds, styles["Code"]))
     story.append(Spacer(1, 10))
 
-    story.append(Paragraph("B. Push to Private GitHub Repository (SCM-4166)", styles["H2"]))
+    story.append(Paragraph("B. Push to Public GitHub Repository (SCM-4166)", styles["H2"]))
     story.append(Paragraph(
-        "Per Section 5 of the assignment instructions, create a <b>private</b> repository named <code>SCM-4166</code> under your GitHub account, "
-        "grant access to the course team, push the local <code>main</code> branch, and submit your GitHub profile URL:",
+        "Per updated instructor instructions (WhatsApp announcement), create a <b>public</b> repository named <code>SCM-4166</code> "
+        "under your GitHub account (<code>Nour-Eldeen11</code>), push the local <code>main</code> branch, and submit the form:",
         styles["Body"],
     ))
     git_cmds = (
         "cd \"d:\\software project\\SCM-4166\"<br/>"
-        "git remote add origin https://github.com/&lt;your-username&gt;/SCM-4166.git<br/>"
+        "git remote add origin https://github.com/Nour-Eldeen11/SCM-4166.git<br/>"
         "git push -u origin main"
     )
     story.append(Paragraph(git_cmds, styles["Code"]))
