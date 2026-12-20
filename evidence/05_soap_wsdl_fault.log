@@ -1,0 +1,32 @@
+1) GET http://127.0.0.1:8001/soap?wsdl
+HTTP 200 OK | Content-Type: text/xml | WSDL bytes: 2713 (GetCopyAvailability)
+2) Created REST Loan: POST /api/v1/loans (4166-R1, qty=2) -> tx=LN-553B70C1
+3) python scripts\soap_client.py --resource 4166-R1  [Reads live data from Service B via gRPC]
+HTTP 200 OK
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <tns:GetCopyAvailabilityResponse xmlns:tns="http://scm4166.library.local/soap/availability">
+      <tns:resourceId>4166-R1</tns:resourceId>
+      <tns:title>Clean Architecture</tns:title>
+      <tns:initialCapacity>4186</tns:initialCapacity>
+      <tns:reservedCapacity>2</tns:reservedCapacity>
+      <tns:remainingCapacity>4184</tns:remainingCapacity>
+      <tns:source>ServiceB-gRPC</tns:source>
+    </tns:GetCopyAvailabilityResponse>
+  </soap:Body>
+</soap:Envelope>
+4) python scripts\soap_client.py --resource 9999-INVALID  [SOAP 1.1 Fault]
+HTTP 500 Internal Server Error (SOAP Fault)
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <soap:Fault>
+      <faultcode>soap:Client</faultcode>
+      <faultstring>Availability lookup failed for '9999-INVALID'</faultstring>
+      <detail>
+        <error>NOT_FOUND: Unknown resource_id '9999-INVALID'.</error>
+      </detail>
+    </soap:Fault>
+  </soap:Body>
+</soap:Envelope>

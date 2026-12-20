@@ -1,0 +1,13 @@
+proto/availability.proto -> Service B gRPC (AvailabilityService)
+RPCs: GetAvailability, ListAvailability, ReserveCopies, AdjustCopies, ReleaseCopies, ResetState
+--- 1. Insufficient Capacity Rejection ---
+ReserveCopies(4166-R1, qty=5000) -> FAILED_PRECONDITION: Insufficient capacity for '4166-R1': requested 5000, available 4186.
+State check -> 4166-R1 remaining_capacity=4186 (UNCHANGED)
+--- 2. Reserve, Adjust & Duplicate Release Rejection ---
+ReserveCopies(tx=GRPC-TX-1, 4166-R2, qty=2) -> RESERVED | remaining=4189
+AdjustCopies(tx=GRPC-TX-1, 4166-R2, qty=3)  -> ADJUSTED | remaining=4188
+ReleaseCopies(tx=GRPC-TX-1)                -> RELEASED | remaining=4191
+Duplicate ReleaseCopies(GRPC-TX-1)         -> FAILED_PRECONDITION: Duplicate release rejected: transaction_id 'GRPC-TX-1' was already released.
+--- 3. gRPC Backend Outage Isolation ---
+POST /api/v1/loans (gRPC down) -> HTTP 503: Availability service (gRPC) failure [UNAVAILABLE]: failed to connect to all addresses; last err...
+Local Service A loans after failure -> [] (NO partial transaction saved)

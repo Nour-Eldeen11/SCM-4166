@@ -1,0 +1,36 @@
+# REST + WebSocket Service (port-forward 8000:8000 for local testing)
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-a-loan
+  namespace: scm-4166
+  labels:
+    app: service-a-loan
+spec:
+  type: ClusterIP
+  selector:
+    app: service-a-loan
+  ports:
+    - name: rest-ws
+      port: 8000
+      targetPort: 8000
+      protocol: TCP
+---
+# Internal-only SOAP 1.1 Service (use kubectl port-forward svc/service-a-soap 8001:8001 -n scm-4166)
+apiVersion: v1
+kind: Service
+metadata:
+  name: service-a-soap
+  namespace: scm-4166
+  labels:
+    app: service-a-loan
+    protocol: soap-internal
+spec:
+  type: ClusterIP
+  selector:
+    app: service-a-loan
+  ports:
+    - name: soap
+      port: 8001
+      targetPort: 8001
+      protocol: TCP

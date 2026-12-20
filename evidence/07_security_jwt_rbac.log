@@ -1,0 +1,13 @@
+python scripts\generate_token.py --sub student-borrower --role user   (JWT_SECRET supplied via env)
+--- JWT Negative Validation Checks (HS256: signature, exp, iss, aud) ---
+[HTTP 401] Missing Authorization header             -> Missing or malformed Authorization Bearer token.
+[HTTP 401] Invalid HMAC signature                   -> Invalid JWT signature.
+[HTTP 401] Expired JWT (exp -15 min)                -> JWT access token has expired.
+[HTTP 401] Wrong issuer (iss='evil-issuer')         -> Invalid JWT issuer.
+[HTTP 401] Wrong audience (aud='wrong-audience')    -> Invalid JWT audience.
+--- Role-Based Access Control (Valid Non-Admin Token -> HTTP 403) ---
+[HTTP 403] PUT /api/v1/loans/LN-DF4EBA99 (role=user)    -> Administrator role is required for this operation.
+[HTTP 403] DELETE /api/v1/loans/LN-DF4EBA99 (role=user) -> Administrator role is required for this operation.
+[HTTP 403] POST /api/v1/admin/reset (role=user)    -> Administrator role is required for this operation.
+[STATE OK] Loan LN-DF4EBA99 unchanged: status=ACTIVE, quantity=1
+[SECRETS]  JWT_SECRET kept out of Git (.gitignore excludes .env and k8s/secret.yaml)

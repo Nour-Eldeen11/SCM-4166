@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:tns="http://scm4166.library.local/soap/availability">
+  <soap:Body>
+    <tns:GetCopyAvailabilityRequest>
+      <tns:resourceId>4166-R1</tns:resourceId>
+    </tns:GetCopyAvailabilityRequest>
+  </soap:Body>
+</soap:Envelope>

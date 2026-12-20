@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package scm4166.availability.v1;
+
+// Internal gRPC service owned by Service B (Copy Availability Service).
+service AvailabilityService {
+  // Read availability for a single resource ID.
+  rpc GetAvailability (GetAvailabilityRequest) returns (AvailabilityResponse);
+
+  // List availability for all configured resources.
+  rpc ListAvailability (Empty) returns (AvailabilityListResponse);
+
+  // Atomically reserve copies for a new loan transaction.
+  rpc ReserveCopies (ReservationChangeRequest) returns (AvailabilityResponse);
+
+  // Atomically adjust an existing reservation (quantity and/or resource change).
+  rpc AdjustCopies (AdjustCopiesRequest) returns (AvailabilityResponse);
+
+  // Release copies for a cancelled loan transaction. Rejects duplicate releases.
+  rpc ReleaseCopies (ReleaseCopiesRequest) returns (AvailabilityResponse);
+
+  // Reset Service B in-memory state back to the personalised initial capacities.
+  rpc ResetState (Empty) returns (AvailabilityListResponse);
+}
+
+message Empty {}
+
+message GetAvailabilityRequest {
+  string resource_id = 1;
+}
+
+message ReservationChangeRequest {
+  string transaction_id = 1;
+  string resource_id = 2;
+  int32 quantity = 3;
+}
+
+message AdjustCopiesRequest {
+  string transaction_id = 1;
+  string new_resource_id = 2;
+  int32 new_quantity = 3;
+}
+
+message ReleaseCopiesRequest {
+  string transaction_id = 1;
+}
+
+message AvailabilityResponse {
+  string resource_id = 1;
+  string title = 2;
+  int32 initial_capacity = 3;
+  int32 reserved_capacity = 4;
+  int32 remaining_capacity = 5;
+  string transaction_id = 6;
+  string status = 7;
+}
+
+message AvailabilityListResponse {
+  repeated AvailabilityResponse resources = 1;
+}

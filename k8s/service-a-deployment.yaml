@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-a-loan
+  namespace: scm-4166
+  labels:
+    app: service-a-loan
+    assignment: scm-4166
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: service-a-loan
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: service-a-loan
+        version: v1.0.0
+    spec:
+      containers:
+        - name: loan-service
+          image: scm-4166-loan-service:v1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: rest-ws
+              containerPort: 8000
+              protocol: TCP
+            - name: soap-internal
+              containerPort: 8001
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: scm-4166-config
+          env:
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: scm-4166-secrets
+                  key: JWT_SECRET
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 4
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"

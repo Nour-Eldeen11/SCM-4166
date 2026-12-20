@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:tns="http://scm4166.library.local/soap/availability"
+  targetNamespace="http://scm4166.library.local/soap/availability"
+  name="LibraryCopyAvailabilityService">
+
+  <types>
+    <xsd:schema targetNamespace="http://scm4166.library.local/soap/availability" elementFormDefault="qualified">
+      <xsd:element name="GetCopyAvailabilityRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="resourceId" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="GetCopyAvailabilityResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="resourceId" type="xsd:string"/>
+            <xsd:element name="title" type="xsd:string"/>
+            <xsd:element name="initialCapacity" type="xsd:int"/>
+            <xsd:element name="reservedCapacity" type="xsd:int"/>
+            <xsd:element name="remainingCapacity" type="xsd:int"/>
+            <xsd:element name="source" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="GetCopyAvailabilityInput">
+    <part name="parameters" element="tns:GetCopyAvailabilityRequest"/>
+  </message>
+
+  <message name="GetCopyAvailabilityOutput">
+    <part name="parameters" element="tns:GetCopyAvailabilityResponse"/>
+  </message>
+
+  <portType name="CopyAvailabilityPortType">
+    <operation name="GetCopyAvailability">
+      <documentation>Read-only availability lookup backed by Service B via gRPC.</documentation>
+      <input message="tns:GetCopyAvailabilityInput"/>
+      <output message="tns:GetCopyAvailabilityOutput"/>
+    </operation>
+  </portType>
+
+  <binding name="CopyAvailabilitySoapBinding" type="tns:CopyAvailabilityPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="GetCopyAvailability">
+      <soap:operation soapAction="http://scm4166.library.local/soap/availability/GetCopyAvailability"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+  </binding>
+
+  <service name="LibraryCopyAvailabilityService">
+    <documentation>SOAP 1.1 internal endpoint exposed by Service A (SCM-4166).</documentation>
+    <port name="CopyAvailabilitySoapPort" binding="tns:CopyAvailabilitySoapBinding">
+      <soap:address location="http://localhost:8001/soap"/>
+    </port>
+  </service>
+</definitions>

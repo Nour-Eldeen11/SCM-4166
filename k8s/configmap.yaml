@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: scm-4166-config
+  namespace: scm-4166
+data:
+  GRPC_TARGET: "service-b-availability.scm-4166.svc.cluster.local:50051"
+  GRPC_PORT: "50051"
+  REST_PORT: "8000"
+  SOAP_PORT: "8001"
+  JWT_ALGORITHM: "HS256"
+  JWT_ISSUER: "scm-4166-auth"
+  JWT_AUDIENCE: "scm-4166-loan-api"
+  LOG_LEVEL: "INFO"

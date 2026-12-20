@@ -1,0 +1,16 @@
+POST /api/v1/loans  {borrower_id:'BRW-201', resource_id:'4166-R1', quantity:2}
+HTTP 201 Created | tx=LN-4C7D2694 | remaining_capacity=4184 (4186 - 2)
+GET /api/v1/loans/LN-4C7D2694
+HTTP 200 OK | status=ACTIVE | quantity=2
+POST /api/v1/loans  {borrower_id:'BRW-201', resource_id:'4166-R2', quantity:1}  [Total = 3 boundary]
+HTTP 201 Created | tx=LN-ACA57CA3 | remaining_capacity=4190 (4191 - 1)
+POST /api/v1/loans  {borrower_id:'BRW-201', resource_id:'4166-R3', quantity:1}  [Total = 4 -> REJECT]
+HTTP 409 Conflict | Business rule violation: borrower 'BRW-201' currently holds 3 active copy/copies; requesting 1 would total 4, exceeding the limit of 3.
+PUT /api/v1/loans/LN-ACA57CA3  {quantity:2}  (admin JWT)  [Total = 4 -> REJECT]
+HTTP 409 Conflict | Business rule violation: borrower 'BRW-201' holds 2 other active copy/copies; updating this loan to 2 would total 4, exceeding the limit of 3.
+--- Verify capacities unchanged after rejected operations ---
+{"4166-R1": 4184, "4166-R2": 4190, "4166-R3": 4196}
+DELETE /api/v1/loans/LN-ACA57CA3  (admin JWT)
+HTTP 200 OK | status=CANCELLED | remaining_capacity=4191
+DELETE /api/v1/loans/LN-ACA57CA3  (duplicate cancel -> REJECT)
+HTTP 409 Conflict | Loan 'LN-ACA57CA3' is already cancelled (duplicate release prevented).

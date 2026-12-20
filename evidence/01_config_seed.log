@@ -1,0 +1,77 @@
+PS D:\software project\SCM-4166> Get-Content assignment-config.json
+{
+  "student_id": "2124165",
+  "assignment_number": 4166,
+  "project_name": "Library: Loan / Copy availability",
+  "namespace": "scm-4166",
+  "service_a": {
+    "name": "loan-service",
+    "image": "scm-4166-loan-service:v1.0.0",
+    "rest_ws_port": 8000,
+    "soap_internal_port": 8001
+  },
+  "service_b": {
+    "name": "availability-service",
+    "image": "scm-4166-availability-service:v1.0.0",
+    "grpc_internal_port": 50051
+  },
+  "business_rule": {
+    "description": "A borrower may hold no more than 3 active copies across all titles.",
+    "max_active_copies_per_borrower": 3
+  },
+  "initial_resources": [
+    {
+      "resource_id": "4166-R1",
+      "title": "Clean Architecture",
+      "initial_capacity": 4186
+    },
+    {
+      "resource_id": "4166-R2",
+      "title": "Software Configuration Management",
+      "initial_capacity": 4191
+    },
+    {
+      "resource_id": "4166-R3",
+      "title": "Designing Data-Intensive Applications",
+      "initial_capacity": 4196
+    }
+  ],
+  "jwt": {
+    "algorithm": "HS256",
+    "issuer": "scm-4166-auth",
+    "audience": "scm-4166-loan-api"
+  }
+}
+--- Live Service Health & Initial Seeded Resources (from Service B via gRPC) ---
+GET /health -> 200 OK
+{
+  "status": "ok",
+  "service": "scm-4166-loan-service",
+  "assignment_number": 4166,
+  "namespace": "scm-4166",
+  "grpc_target": "127.0.0.1:57048"
+}
+GET /api/v1/resources (Bearer <user-jwt>) -> 200 OK
+[
+  {
+    "resource_id": "4166-R1",
+    "title": "Clean Architecture",
+    "initial_capacity": 4186,
+    "reserved_capacity": 0,
+    "remaining_capacity": 4186
+  },
+  {
+    "resource_id": "4166-R2",
+    "title": "Software Configuration Management",
+    "initial_capacity": 4191,
+    "reserved_capacity": 0,
+    "remaining_capacity": 4191
+  },
+  {
+    "resource_id": "4166-R3",
+    "title": "Designing Data-Intensive Applications",
+    "initial_capacity": 4196,
+    "reserved_capacity": 0,
+    "remaining_capacity": 4196
+  }
+]

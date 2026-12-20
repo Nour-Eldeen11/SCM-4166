@@ -1,0 +1,27 @@
+# Secrets & local environment
+.env
+.env.*
+*.pem
+*.key
+secrets/
+k8s/secret.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary outputs
+tmp/
+*.log
+!evidence/*.log

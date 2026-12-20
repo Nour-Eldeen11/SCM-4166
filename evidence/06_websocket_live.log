@@ -1,0 +1,16 @@
+PS D:\software project\SCM-4166> python scripts\ws_client.py --resource 4166-R1 --events 3
+--- Negative Handshake Tests (JWT Required) ---
+[PASS] Handshake WITHOUT token rejected -> InvalidStatus: server rejected WebSocket connection: HTTP 403
+[PASS] Handshake WITH invalid JWT rejected -> InvalidStatus: server rejected WebSocket connection: HTTP 403
+--- Live Persistent WebSocket Session (Same Open Connection) ---
+[WELCOME] {"status": "connected", "user": "student-borrower", "role": "user", "valid_resources": ["4166-R1", "4166-R2", "4166-R3"], "message": "Send JSON {\"action\":\"subscribe\",\"resource_id\":\"4166-R1\"} to subscribe."}
+[SENT]    {"action": "subscribe", "resource_id": "INVALID-999"}
+[ACK ERR] {"status": "error", "error": "Invalid resource_id 'INVALID-999'. Allowed values: ['4166-R1', '4166-R2', '4166-R3']"}
+[SENT]    {"action": "subscribe", "resource_id": "4166-R1"}
+[ACK OK]  {"status": "subscribed", "resource_id": "4166-R1", "message": "Subscribed to availability updates for 4166-R1."}
+-> Triggered REST POST /api/v1/loans (201) tx=LN-22947026 qty=1
+[EVENT 1] {"transaction_id": "LN-22947026", "resource_id": "4166-R1", "event_type": "CREATED", "remaining_capacity": 4185, "borrower_id": "BRW-WS-1", "quantity": 1, "timestamp": "2026-12-20T20:27:33.847358+00:00"}
+-> Triggered REST PUT /api/v1/loans/LN-22947026 (200) qty=2
+[EVENT 2] {"transaction_id": "LN-22947026", "resource_id": "4166-R1", "event_type": "UPDATED", "remaining_capacity": 4184, "borrower_id": "BRW-WS-1", "quantity": 2, "timestamp": "2026-12-20T20:27:33.851987+00:00"}
+-> Triggered REST DELETE /api/v1/loans/LN-22947026 (200)
+[EVENT 3] {"transaction_id": "LN-22947026", "resource_id": "4166-R1", "event_type": "CANCELLED", "remaining_capacity": 4186, "borrower_id": "BRW-WS-1", "quantity": 2, "timestamp": "2026-12-20T20:27:33.856166+00:00"}
