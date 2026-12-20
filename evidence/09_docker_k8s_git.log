@@ -1,0 +1,16 @@
+Validate Dockerfiles & Kubernetes YAML manifests (namespace: scm-4166)
+[DOCKERFILE OK] service_b_availability/Dockerfile    | FROM python:3.12-slim | EXPOSE 50051 | non-root appuser
+[DOCKERFILE OK] service_a_loan/Dockerfile            | FROM python:3.12-slim | EXPOSE 8000 8001 | non-root appuser
+[K8S YAML OK]   k8s/configmap.yaml                   | ConfigMap/scm-4166-config (ns=scm-4166)
+[K8S YAML OK]   k8s/namespace.yaml                   | Namespace/scm-4166 (ns=-)
+[K8S YAML OK]   k8s/service-a-deployment.yaml        | Deployment/service-a-loan (ns=scm-4166)
+[K8S YAML OK]   k8s/service-a-service.yaml           | Service/service-a-loan (ns=scm-4166), Service/service-a-soap (ns=scm-4166)
+[K8S YAML OK]   k8s/service-b-deployment.yaml        | Deployment/service-b-availability (ns=scm-4166)
+[K8S YAML OK]   k8s/service-b-service.yaml           | Service/service-b-availability (ns=scm-4166)
+--- Local Container / Cluster Tooling Check ---
+[NOT INSTALLED] docker (requires Docker Desktop / WSL2 Admin setup before live cluster run)
+[NOT INSTALLED] kind (requires Docker Desktop / WSL2 Admin setup before live cluster run)
+[NOT INSTALLED] kubectl (requires Docker Desktop / WSL2 Admin setup before live cluster run)
+--- Git Repository Status & Commit History ---
+ae6da3f (HEAD -> main) feat(scm-4166): implement Loan & Availability microservices, contracts, K8s, CI, and tests
+[GIT TRACKED] 58 clean files committed (no .env, no k8s/secret.yaml, no .venv)
