@@ -186,14 +186,14 @@ def main() -> None:
                 ("BACKGROUND", (0, 0), (-1, -1), NAVY),
                 ("LEFTPADDING", (0, 0), (-1, -1), 22),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 22),
-                ("TOPPADDING", (0, 0), (0, 0), 26),
-                ("BOTTOMPADDING", (0, -1), (0, -1), 28),
+                ("TOPPADDING", (0, 0), (0, 0), 18),
+                ("BOTTOMPADDING", (0, -1), (0, -1), 18),
                 ("LINEBELOW", (0, -1), (-1, -1), 4, BLUE),
             ]
         )
     )
     story.append(banner)
-    story.append(Spacer(1, 18))
+    story.append(Spacer(1, 10))
 
     meta_rows = [
         [Paragraph("Parameter", styles["TableHead"]), Paragraph("Assigned Value", styles["TableHead"])],
@@ -206,7 +206,7 @@ def main() -> None:
         [Paragraph("<b>Container Images</b>", styles["TableCell"]), Paragraph("scm-4166-loan-service:v1.0.0 &nbsp;|&nbsp; scm-4166-availability-service:v1.0.0", styles["TableCell"])],
         [Paragraph("<b>Technology Stack</b>", styles["TableCell"]), Paragraph("Python 3.12, FastAPI, Uvicorn, gRPC / proto3, lxml (SOAP 1.1), WebSockets, PyJWT (HS256), pytest", styles["TableCell"])],
         [Paragraph("<b>Instructor</b>", styles["TableCell"]), Paragraph("Dr. Youssef Senousy &mdash; Lectures 4, 5, and 6 (Total marks: 15)", styles["TableCell"])],
-        [Paragraph("<b>Repository Folder</b>", styles["TableCell"]), Paragraph("SCM-4166 (Git initialized on branch <i>main</i>, 2 commits, no secrets committed)", styles["TableCell"])],
+        [Paragraph("<b>Repository Folder</b>", styles["TableCell"]), Paragraph("SCM-4166 (Git initialized on branch <i>main</i>, clean commit history, no secrets committed)", styles["TableCell"])],
     ]
     meta_tbl = Table(meta_rows, colWidths=[5.4 * cm, 12.0 * cm])
     meta_tbl.setStyle(
@@ -218,17 +218,17 @@ def main() -> None:
                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 8),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 8),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ("TOPPADDING", (0, 0), (-1, -1), 4.2),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 4.2),
             ]
         )
     )
     story.append(meta_tbl)
-    story.append(Spacer(1, 20))
+    story.append(Spacer(1, 10))
 
     story.append(Paragraph("System Architecture Overview", styles["H2"]))
     story.append(build_architecture_diagram())
-    story.append(Spacer(1, 14))
+    story.append(Spacer(1, 6))
 
     note_box = Table(
         [[Paragraph(
@@ -279,13 +279,13 @@ def main() -> None:
                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 6),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-                ("TOPPADDING", (0, 0), (-1, -1), 5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+                ("TOPPADDING", (0, 0), (-1, -1), 3.2),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 3.2),
             ]
         )
     )
     story.append(chk_tbl)
-    story.append(Spacer(1, 10))
+    story.append(Spacer(1, 6))
 
     story.append(Paragraph("2. Personalised Configuration &amp; Initial Seed Data (Task 1a)", styles["H1"]))
     story.append(Paragraph(
@@ -297,7 +297,7 @@ def main() -> None:
         SHOTS_DIR / "01_config_seed.png",
         "Figure 1: assignment-config.json, live /health response, and initial seeded capacities returned from Service B via gRPC.",
         styles,
-        max_h=9.0 * cm,
+        max_h=8.0 * cm,
     ))
     story.append(PageBreak())
 
