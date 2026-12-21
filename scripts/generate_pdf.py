@@ -232,7 +232,7 @@ def main() -> None:
 
     note_box = Table(
         [[Paragraph(
-            "<b>Verification Summary:</b> All Tasks 1–7 were executed and verified live on this workstation: Python 3.12 services "
+            "<b>Verification Summary:</b> Tasks 1–7(a) were executed and verified live on this workstation: Python 3.12 services "
             "(REST, OpenAPI/Swagger, SOAP 1.1, gRPC, WebSocket), HS256 JWT &amp; RBAC, pytest (8/8), Docker image builds &amp; "
             "inter-container communication, Kubernetes deployment in namespace <code>scm-4166</code> with Secret &amp; rolling update, "
             "port-forwarding, full CI/CD pipeline run, and clean Git history.",
@@ -408,7 +408,7 @@ def main() -> None:
         SHOTS_DIR / "08_pytest_ci_pipeline.png",
         "Figure 8: Output captured by script — ci/build_test_deploy.ps1 -Version v1.0.0 -SkipDockerDeploy (Stages 1–3 passed, 8/8 tests).",
         styles,
-        max_h=9.0 * cm,
+        max_h=8.0 * cm,
     ))
 
     story.append(Paragraph("10. Dockerfiles, Kubernetes Manifests &amp; Git History (Task 6a/6b)", styles["H1"]))
@@ -422,7 +422,7 @@ def main() -> None:
         SHOTS_DIR / "09_docker_k8s_git.png",
         "Figure 9: Output captured by script — Dockerfile &amp; Kubernetes YAML validation, active docker/kubectl/docker-desktop context, and Git history.",
         styles,
-        max_h=8.0 * cm,
+        max_h=7.0 * cm,
     ))
     story.append(PageBreak())
 
@@ -454,7 +454,7 @@ def main() -> None:
     story.append(Paragraph("12. Full End-to-End CI/CD Pipeline Execution (Task 6c)", styles["H1"]))
     story.append(HRFlowable(width="100%", thickness=1, color=BLUE, spaceAfter=6))
     story.append(Paragraph(
-        "Executing <code>.\\ci\\build_test_deploy.ps1 -Version v1.0.0</code> end-to-end from the current Git commit: "
+        "Executing <code>.\\ci\\build_test_deploy.ps1 -Version v1.0.0</code> end-to-end from Git commit <code>4b678a4</code>: "
         "config check &rarr; proto3 compilation &rarr; 8/8 pytest suite &rarr; Docker image builds &rarr; Kubernetes deployment &amp; rollout verification.",
         styles["Body"],
     ))
