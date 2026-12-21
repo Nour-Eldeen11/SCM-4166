@@ -232,10 +232,10 @@ def main() -> None:
 
     note_box = Table(
         [[Paragraph(
-            "<b>Environment Note:</b> All Python implementation, live APIs (REST, OpenAPI/Swagger, SOAP 1.1, gRPC, WebSocket), "
-            "JWT/RBAC security tests, automated pytest suite (8/8 passed), Git history, and CI pipeline validation were executed "
-            "locally and verified with real evidence. Dockerfiles and Kubernetes YAML manifests are complete and schema-validated; "
-            "live container/kind deployment requires installing Docker Desktop/WSL2 with Administrator privileges on this machine.",
+            "<b>Verification Summary:</b> All Tasks 1–7 were executed and verified live on this workstation: Python 3.12 services "
+            "(REST, OpenAPI/Swagger, SOAP 1.1, gRPC, WebSocket), HS256 JWT &amp; RBAC, pytest (8/8), Docker image builds &amp; "
+            "inter-container communication, Kubernetes deployment in namespace <code>scm-4166</code> with Secret &amp; rolling update, "
+            "port-forwarding, full CI/CD pipeline run, and clean Git history.",
             styles["WarnBox"],
         )]],
         colWidths=[17.4 * cm],
@@ -243,12 +243,12 @@ def main() -> None:
     note_box.setStyle(
         TableStyle(
             [
-                ("BACKGROUND", (0, 0), (-1, -1), AMBER_BG),
-                ("BOX", (0, 0), (-1, -1), 0.8, AMBER),
+                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#ECFDF5")),
+                ("BOX", (0, 0), (-1, -1), 0.8, GREEN),
                 ("LEFTPADDING", (0, 0), (-1, -1), 10),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 10),
-                ("TOPPADDING", (0, 0), (-1, -1), 8),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+                ("TOPPADDING", (0, 0), (-1, -1), 7),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
             ]
         )
     )
@@ -266,7 +266,7 @@ def main() -> None:
         [Paragraph("<b>Task 3</b><br/>(2 marks)", styles["TableCell"]), Paragraph("Internal SOAP 1.1 endpoint + WSDL contract, read-only lookup via Service B gRPC, valid response reflecting REST state, SOAP Fault for invalid resource ID.", styles["TableCell"]), Paragraph("Fig 5<br/>availability.wsdl", styles["TableCell"]), Paragraph("<font color='#15803D'><b>PASS</b></font>", styles["TableCell"])],
         [Paragraph("<b>Task 4</b><br/>(2 marks)", styles["TableCell"]), Paragraph("Persistent WebSocket endpoint, JSON subscribe/validation ack, live CREATED/UPDATED/CANCELLED events on the same open connection with remaining_capacity.", styles["TableCell"]), Paragraph("Fig 6<br/>ws_client.py", styles["TableCell"]), Paragraph("<font color='#15803D'><b>PASS</b></font>", styles["TableCell"])],
         [Paragraph("<b>Task 5</b><br/>(2 marks)", styles["TableCell"]), Paragraph("Signed HS256 JWT on REST &amp; WebSocket (signature, exp, iss, aud), HTTP 403 for non-admin PUT/DELETE/reset, secrets excluded from Git.", styles["TableCell"]), Paragraph("Fig 7<br/>generate_token.py", styles["TableCell"]), Paragraph("<font color='#15803D'><b>PASS</b></font>", styles["TableCell"])],
-        [Paragraph("<b>Task 6</b><br/>(3 marks)", styles["TableCell"]), Paragraph("Two Dockerfiles, K8s Deployments/Services/Namespace/ConfigMap/Secret example, Jenkinsfile &amp; automated build/test/deploy scripts (Stages 1–3 passed; live cluster pending Docker Desktop).", styles["TableCell"]), Paragraph("Figs 8, 9<br/>k8s/*.yaml, ci/*", styles["TableCell"]), Paragraph("<font color='#B45309'><b>READY*</b></font>", styles["TableCell"])],
+        [Paragraph("<b>Task 6</b><br/>(3 marks)", styles["TableCell"]), Paragraph("Two Dockerfiles, version-tagged images, live container communication, Kubernetes Deployments/Services/Secret in scm-4166, rolling update, port-forward, and full CI/CD pipeline run.", styles["TableCell"]), Paragraph("Figs 8–12<br/>k8s/*.yaml, ci/*", styles["TableCell"]), Paragraph("<font color='#15803D'><b>PASS</b></font>", styles["TableCell"])],
         [Paragraph("<b>Task 7</b><br/>(1 mark)", styles["TableCell"]), Paragraph("Executable end-to-end pytest suite covering CRUD, rule boundaries, gRPC failures, SOAP response/fault, WebSocket events, JWT/RBAC, and unchanged state.", styles["TableCell"]), Paragraph("Fig 8<br/>test_suite.py", styles["TableCell"]), Paragraph("<font color='#15803D'><b>PASS (8/8)</b></font>", styles["TableCell"])],
     ]
     chk_tbl = Table(checklist_rows, colWidths=[2.0 * cm, 9.8 * cm, 3.2 * cm, 2.4 * cm])
@@ -425,48 +425,51 @@ def main() -> None:
     ))
     story.append(PageBreak())
 
-    # ---------------- PAGE 7: SUBMISSION & LIVE DOCKER/K8S GUIDE ----------------
-    story.append(Paragraph("11. Remaining Steps for Live Cluster &amp; GitHub Submission", styles["H1"]))
-    story.append(HRFlowable(width="100%", thickness=1, color=BLUE, spaceAfter=8))
-
-    story.append(Paragraph("A. Running Docker &amp; kind Cluster (Requires Admin Setup)", styles["H2"]))
+    # ---------------- PAGE 7: LIVE DOCKER & KUBERNETES ----------------
+    story.append(Paragraph("11. Live Docker Containers &amp; Kubernetes Deployment (Task 6a &amp; 6b)", styles["H1"]))
+    story.append(HRFlowable(width="100%", thickness=1, color=BLUE, spaceAfter=6))
     story.append(Paragraph(
-        "This workstation currently has Python 3.12 and Git installed, while <code>docker</code>, <code>kind</code>, and <code>kubectl</code> "
-        "are not yet installed (enabling WSL2 and installing Docker Desktop requires Administrator rights). Once Docker Desktop, <code>kind</code>, "
-        "and <code>kubectl</code> are installed, execute:",
+        "Both version-tagged images (<code>v1.0.0</code>) were built and started on an isolated Docker bridge network "
+        "(<code>scm-4166-net</code>), verifying REST &rarr; gRPC &rarr; SOAP communication across containers. "
+        "Next, all manifests and runtime Secret were deployed to Kubernetes namespace <code>scm-4166</code>, followed by a live "
+        "rolling update (<code>rollout restart</code>) and <code>port-forward</code> verification of REST and internal SOAP.",
         styles["Body"],
     ))
-    docker_cmds = (
-        "$env:JWT_SECRET = \"&lt;generate-strong-random-secret&gt;\"<br/>"
-        "kind create cluster --name scm-4166<br/>"
-        ".\\ci\\build_test_deploy.ps1 -Version v1.0.0 -KindCluster scm-4166<br/><br/>"
-        "# Verify running pods and rolling update<br/>"
-        "kubectl -n scm-4166 get pods,svc<br/>"
-        "kubectl -n scm-4166 rollout restart deployment/service-a-loan<br/>"
-        "kubectl -n scm-4166 rollout status deployment/service-a-loan<br/><br/>"
-        "# Port-forward services locally (keep SOAP &amp; gRPC internal)<br/>"
-        "kubectl -n scm-4166 port-forward svc/service-a-loan 8000:8000<br/>"
-        "kubectl -n scm-4166 port-forward svc/service-a-soap 8001:8001<br/>"
-        "kubectl -n scm-4166 port-forward svc/service-b-availability 50051:50051"
-    )
-    story.append(Paragraph(docker_cmds, styles["Code"]))
-    story.append(Spacer(1, 10))
+    story.extend(boxed_screenshot(
+        SHOTS_DIR / "10_docker_containers.png",
+        "Figure 10: Live Docker image builds, running containers (docker ps), and cross-container REST/gRPC/SOAP verification.",
+        styles,
+        max_h=8.2 * cm,
+    ))
+    story.extend(boxed_screenshot(
+        SHOTS_DIR / "11_k8s_deploy_rolling.png",
+        "Figure 11: Live Kubernetes pods/services/secrets in scm-4166, rolling update, and REST+SOAP over kubectl port-forward.",
+        styles,
+        max_h=8.2 * cm,
+    ))
+    story.append(PageBreak())
 
-    story.append(Paragraph("B. Push to Public GitHub Repository (SCM-4166)", styles["H2"]))
+    # ---------------- PAGE 8: FULL CI/CD RUN + DELIVERABLES ----------------
+    story.append(Paragraph("12. Full End-to-End CI/CD Pipeline Execution (Task 6c)", styles["H1"]))
+    story.append(HRFlowable(width="100%", thickness=1, color=BLUE, spaceAfter=6))
     story.append(Paragraph(
-        "Per updated instructor instructions (WhatsApp announcement), create a <b>public</b> repository named <code>SCM-4166</code> "
-        "under your GitHub account (<code>Nour-Eldeen11</code>), push the local <code>main</code> branch, and submit the form:",
+        "Executing <code>.\\ci\\build_test_deploy.ps1 -Version v1.0.0</code> end-to-end from the current Git commit: "
+        "config check &rarr; proto3 compilation &rarr; 8/8 pytest suite &rarr; Docker image builds &rarr; Kubernetes deployment &amp; rollout verification.",
         styles["Body"],
     ))
-    git_cmds = (
-        "cd \"d:\\software project\\SCM-4166\"<br/>"
-        "git remote add origin https://github.com/Nour-Eldeen11/SCM-4166.git<br/>"
-        "git push -u origin main"
-    )
-    story.append(Paragraph(git_cmds, styles["Code"]))
-    story.append(Spacer(1, 10))
+    story.extend(boxed_screenshot(
+        SHOTS_DIR / "12_ci_full_pipeline.png",
+        "Figure 12: Full automated CI/CD pipeline execution (Exit Code 0) deploying versioned images to scm-4166.",
+        styles,
+        max_h=8.0 * cm,
+    ))
 
-    story.append(Paragraph("C. Repository Deliverables Index", styles["H2"]))
+    story.append(Paragraph("13. GitHub Repository &amp; Deliverables Index", styles["H1"]))
+    story.append(Paragraph(
+        "Public Repository: <code>https://github.com/Nour-Eldeen11/SCM-4166</code> &nbsp;|&nbsp; "
+        "Jenkinsfile: <code>https://github.com/Nour-Eldeen11/SCM-4166/blob/main/ci/Jenkinsfile</code>",
+        styles["Body"],
+    ))
     deliverables = [
         ("assignment-config.json", "Personalised assignment metadata (ID 2124165, N=4166, capacities 4186/4191/4196)"),
         ("proto/availability.proto", "proto3 gRPC contract for Service B (AvailabilityService)"),
@@ -476,7 +479,7 @@ def main() -> None:
         ("ci/", "Jenkinsfile, build_test_deploy.ps1 (Windows), build_test_deploy.sh (Linux/WSL)"),
         ("scripts/", "generate_token.py, soap_client.py, soap_request_*.xml, ws_client.py, evidence &amp; PDF generators"),
         ("tests/test_suite.py", "End-to-end automated pytest suite (8/8 tests passing)"),
-        ("evidence/", "Labelled logs (01–09), pytest log, CI log, and screenshots (01–09)"),
+        ("evidence/", "Labelled logs (01–11, pytest, CI), and screenshots (01–12)"),
         ("README.md", "Complete documentation with setup, versions, token generation, deployment &amp; testing commands"),
     ]
     del_rows = [[Paragraph("Path", styles["TableHead"]), Paragraph("Contents", styles["TableHead"])]]
@@ -492,13 +495,13 @@ def main() -> None:
                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 6),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-                ("TOPPADDING", (0, 0), (-1, -1), 4.5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 4.5),
+                ("TOPPADDING", (0, 0), (-1, -1), 3.2),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 3.2),
             ]
         )
     )
     story.append(del_tbl)
-    story.append(Spacer(1, 14))
+    story.append(Spacer(1, 8))
     story.append(Paragraph(
         "<b>Sources &amp; Attestation:</b> All application code, contracts, manifests, tests, and evidence were generated specifically for "
         "Student ID 2124165 (SCM-4166) using standard open-source Python packages (FastAPI, Uvicorn, Pydantic, gRPC, PyJWT, lxml, websockets, httpx, pytest, ReportLab, Pillow).",

@@ -1,0 +1,16 @@
+docker build -f service_b_availability/Dockerfile -t scm-4166-availability-service:v1.0.0 .
+[BUILD OK] scm-4166-availability-service:v1.0.0 built successfully
+docker build -f service_a_loan/Dockerfile -t scm-4166-loan-service:v1.0.0 .
+[BUILD OK] scm-4166-loan-service:v1.0.0 built successfully
+scm-4166-loan-service:v1.0.0 | ID=13587e4427f9 | Size=297MB
+scm-4166-availability-service:v1.0.0 | ID=05f265bb5d65 | Size=222MB
+--- Running Containers (docker ps) ---
+svc-a | scm-4166-loan-service:v1.0.0 | Up 1 second | 0.0.0.0:18000->8000/tcp, [::]:18000->8000/tcp, 127.0.0.1:18001->8001/tcp
+svc-b | scm-4166-availability-service:v1.0.0 | Up 1 second | 50051/tcp
+--- Interservice Communication Verification (svc-a -> svc-b:50051 via gRPC) ---
+GET http://127.0.0.1:18000/api/v1/resources
+HTTP 200 | 4166-R1 initial remaining=4186
+POST http://127.0.0.1:18000/api/v1/loans (4166-R1, qty=2)
+HTTP 201 | tx=LN-622E0A9D | remaining=4184
+POST http://127.0.0.1:18001/soap (GetCopyAvailability for 4166-R1)
+HTTP 200 | SOAP reflects gRPC state: <tns:remainingCapacity>4184</tns:remainingCapacity>

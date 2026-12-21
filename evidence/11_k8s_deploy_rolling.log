@@ -1,0 +1,30 @@
+kubectl -n scm-4166 get deployments,pods,svc,secrets
+NAME                                     READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/service-a-loan           1/1     1            1           17s
+deployment.apps/service-b-availability   1/1     1            1           17s
+NAME                                          READY   STATUS        RESTARTS   AGE
+pod/service-a-loan-587fc77556-mgt2q           1/1     Running       0          17s
+pod/service-a-loan-6c75f4d575-lmt8h           1/1     Terminating   0          17s
+pod/service-b-availability-69745658bd-zs7v4   1/1     Running       0          17s
+NAME                             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)     AGE
+service/service-a-loan           ClusterIP   10.96.191.89    <none>        8000/TCP    17s
+service/service-a-soap           ClusterIP   10.96.122.144   <none>        8001/TCP    17s
+service/service-b-availability   ClusterIP   10.96.177.133   <none>        50051/TCP   17s
+NAME                      TYPE     DATA   AGE
+secret/scm-4166-secrets   Opaque   1      17s
+--- Rolling Update Demonstration (deployment/service-a-loan) ---
+kubectl -n scm-4166 rollout restart deployment/service-a-loan
+deployment.apps/service-a-loan restarted
+Waiting for deployment "service-a-loan" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "service-a-loan" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "service-a-loan" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "service-a-loan" rollout to finish: 1 old replicas are pending termination...
+deployment "service-a-loan" successfully rolled out
+NAME                                      READY   STATUS        RESTARTS   AGE   IP           NODE                    NOMINATED NODE   READINESS GATES
+service-a-loan-587fc77556-mgt2q           1/1     Terminating   0          24s   10.244.0.8   desktop-control-plane   <none>           <none>
+service-a-loan-7df7b975bc-f9kr7           1/1     Running       0          7s    10.244.0.9   desktop-control-plane   <none>           <none>
+service-b-availability-69745658bd-zs7v4   1/1     Running       0          24s   10.244.0.7   desktop-control-plane   <none>           <none>
+--- Local Port-Forward Verification (ClusterIP Services) ---
+kubectl -n scm-4166 port-forward svc/service-a-loan 28000:8000 & svc/service-a-soap 28001:8001
+K8s REST POST /api/v1/loans -> HTTP 201 | tx=LN-EC00DBA2 | remaining=4185
+K8s SOAP POST /soap         -> HTTP 200 | <tns:remainingCapacity>4185</tns:remainingCapacity>
