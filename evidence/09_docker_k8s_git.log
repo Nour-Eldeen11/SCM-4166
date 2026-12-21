@@ -8,9 +8,14 @@ Validate Dockerfiles & Kubernetes YAML manifests (namespace: scm-4166)
 [K8S YAML OK]   k8s/service-b-deployment.yaml        | Deployment/service-b-availability (ns=scm-4166)
 [K8S YAML OK]   k8s/service-b-service.yaml           | Service/service-b-availability (ns=scm-4166)
 --- Local Container / Cluster Tooling Check ---
-[NOT INSTALLED] docker (requires Docker Desktop / WSL2 Admin setup before live cluster run)
-[NOT INSTALLED] kind (requires Docker Desktop / WSL2 Admin setup before live cluster run)
-[NOT INSTALLED] kubectl (requires Docker Desktop / WSL2 Admin setup before live cluster run)
+[FOUND] docker   -> C:\Users\Nour\AppData\Local\Programs\DockerDesktop\resources\bin\docker
+[FOUND] kubectl  -> C:\Users\Nour\AppData\Local\Programs\DockerDesktop\resources\bin\kubectl.exe
+[KUBE CONTEXT] docker-desktop (Docker Desktop built-in Kubernetes active)
+[INFO]  kind not installed (using Docker Desktop Kubernetes context directly)
 --- Git Repository Status & Commit History ---
-ae6da3f (HEAD -> main) feat(scm-4166): implement Loan & Availability microservices, contracts, K8s, CI, and tests
-[GIT TRACKED] 58 clean files committed (no .env, no k8s/secret.yaml, no .venv)
+1673e45 (HEAD -> main, origin/main) feat(task6): verify live Docker containers, Kubernetes rollout, and full CI/CD pipeline
+4b678a4 docs(report): update repo visibility to public and add Nour-Eldeen11 remote URL
+7170426 docs(report): finalize 7-page balanced PDF report layout
+b5f0089 docs(report): tighten image layout to fit neatly into 7 balanced A4 pages
+69c45c2 docs(report): generate organized SCM-4166 evidence PDF report for student 2124165
+[GIT TRACKED] 71 clean files committed (no .env, no k8s/secret.yaml, no .venv)

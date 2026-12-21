@@ -295,7 +295,7 @@ def main() -> None:
     ))
     story.extend(boxed_screenshot(
         SHOTS_DIR / "01_config_seed.png",
-        "Figure 1: assignment-config.json, live /health response, and initial seeded capacities returned from Service B via gRPC.",
+        "Figure 1: Output captured by script — assignment-config.json, live /health response, and initial seeded capacities from Service B via gRPC.",
         styles,
         max_h=8.0 * cm,
     ))
@@ -325,7 +325,7 @@ def main() -> None:
     ))
     story.extend(boxed_screenshot(
         SHOTS_DIR / "03_rest_crud_rules.png",
-        "Figure 3: Live REST CRUD lifecycle, max-3-copies boundary enforcement, and unchanged resource capacities after rejections.",
+        "Figure 3: Output captured by script — REST CRUD lifecycle, max-3-copies boundary enforcement, and unchanged capacities after rejections.",
         styles,
         max_h=8.2 * cm,
     ))
@@ -342,7 +342,7 @@ def main() -> None:
     ))
     story.extend(boxed_screenshot(
         SHOTS_DIR / "04_grpc_tests.png",
-        "Figure 4: Live gRPC tests — insufficient capacity, reserve/adjust/release lifecycle, duplicate release rejection, and HTTP 503 outage safety.",
+        "Figure 4: Output captured by script — gRPC insufficient capacity, reserve/adjust/release lifecycle, duplicate release rejection, and HTTP 503 safety.",
         styles,
         max_h=8.5 * cm,
     ))
@@ -356,7 +356,7 @@ def main() -> None:
     ))
     story.extend(boxed_screenshot(
         SHOTS_DIR / "05_soap_wsdl_fault.png",
-        "Figure 5: WSDL check, valid SOAP 1.1 response reflecting REST state (4166-R1 remaining = 4184), and SOAP Fault for 9999-INVALID.",
+        "Figure 5: Output captured by script — WSDL check, valid SOAP 1.1 response reflecting REST state (4166-R1 = 4184), and SOAP Fault for 9999-INVALID.",
         styles,
         max_h=8.5 * cm,
     ))
@@ -374,7 +374,7 @@ def main() -> None:
     ))
     story.extend(boxed_screenshot(
         SHOTS_DIR / "06_websocket_live.png",
-        "Figure 6: Live WebSocket client session showing JWT handshake rejections, validation error, subscribe ack, and 3 real-time events.",
+        "Figure 6: Output captured by script — WebSocket JWT handshake rejections, validation error, subscribe ack, and 3 real-time events.",
         styles,
         max_h=8.5 * cm,
     ))
@@ -388,7 +388,7 @@ def main() -> None:
     ))
     story.extend(boxed_screenshot(
         SHOTS_DIR / "07_security_jwt_rbac.png",
-        "Figure 7: Negative JWT validation (missing, invalid signature, expired, wrong issuer, wrong audience) and RBAC HTTP 403 checks.",
+        "Figure 7: Output captured by script — negative JWT validation (missing, invalid signature, expired, wrong issuer/audience) and RBAC HTTP 403 checks.",
         styles,
         max_h=8.2 * cm,
     ))
@@ -398,14 +398,15 @@ def main() -> None:
     story.append(Paragraph("9. Automated Testing &amp; CI/CD Pipeline (Task 6c &amp; Task 7)", styles["H1"]))
     story.append(HRFlowable(width="100%", thickness=1, color=BLUE, spaceAfter=6))
     story.append(Paragraph(
-        "The PowerShell CI script <code>ci/build_test_deploy.ps1</code> (alongside <code>ci/Jenkinsfile</code> and <code>ci/build_test_deploy.sh</code>) "
-        "tags builds with the current Git commit SHA, validates configuration, compiles <code>proto3</code> stubs, executes the complete <code>pytest</code> suite "
-        "(stopping immediately on any failure), and then proceeds to container build, <code>kind</code> image loading, and Kubernetes deployment.",
+        "The PowerShell CI script <code>ci/build_test_deploy.ps1</code> was executed and verified locally on Docker Desktop's Kubernetes context "
+        "(<code>docker-desktop</code>, which shares local Docker images directly). <code>ci/Jenkinsfile</code> and <code>ci/build_test_deploy.sh</code> "
+        "are also provided for Jenkins and Linux/kind environments. Every pipeline run tags builds with the Git commit SHA, validates configuration, "
+        "compiles <code>proto3</code> stubs, runs the complete <code>pytest</code> suite (stopping on failure), builds Docker images, and deploys.",
         styles["Body"],
     ))
     story.extend(boxed_screenshot(
         SHOTS_DIR / "08_pytest_ci_pipeline.png",
-        "Figure 8: Execution of ci/build_test_deploy.ps1 -Version v1.0.0 -SkipDockerDeploy — Stages 1–3 passed (8/8 tests in 3.49s).",
+        "Figure 8: Output captured by script — ci/build_test_deploy.ps1 -Version v1.0.0 -SkipDockerDeploy (Stages 1–3 passed, 8/8 tests).",
         styles,
         max_h=9.0 * cm,
     ))
@@ -419,7 +420,7 @@ def main() -> None:
     ))
     story.extend(boxed_screenshot(
         SHOTS_DIR / "09_docker_k8s_git.png",
-        "Figure 9: Dockerfile &amp; Kubernetes YAML validation, local container tool status, and clean Git repository verification.",
+        "Figure 9: Output captured by script — Dockerfile &amp; Kubernetes YAML validation, active docker/kubectl/docker-desktop context, and Git history.",
         styles,
         max_h=8.0 * cm,
     ))
@@ -437,13 +438,13 @@ def main() -> None:
     ))
     story.extend(boxed_screenshot(
         SHOTS_DIR / "10_docker_containers.png",
-        "Figure 10: Live Docker image builds, running containers (docker ps), and cross-container REST/gRPC/SOAP verification.",
+        "Figure 10: Output captured by script — Docker image builds, running containers (docker ps), and cross-container REST/gRPC/SOAP verification.",
         styles,
         max_h=8.2 * cm,
     ))
     story.extend(boxed_screenshot(
         SHOTS_DIR / "11_k8s_deploy_rolling.png",
-        "Figure 11: Live Kubernetes pods/services/secrets in scm-4166, rolling update, and REST+SOAP over kubectl port-forward.",
+        "Figure 11: Output captured by script — Kubernetes pods/services/secrets in scm-4166, rolling update, and REST+SOAP over kubectl port-forward.",
         styles,
         max_h=8.2 * cm,
     ))
@@ -459,7 +460,7 @@ def main() -> None:
     ))
     story.extend(boxed_screenshot(
         SHOTS_DIR / "12_ci_full_pipeline.png",
-        "Figure 12: Full automated CI/CD pipeline execution (Exit Code 0) deploying versioned images to scm-4166.",
+        "Figure 12: Output captured by script — full CI/CD pipeline execution (Exit Code 0) deploying versioned images to scm-4166.",
         styles,
         max_h=8.0 * cm,
     ))
@@ -503,8 +504,10 @@ def main() -> None:
     story.append(del_tbl)
     story.append(Spacer(1, 8))
     story.append(Paragraph(
-        "<b>Sources &amp; Attestation:</b> All application code, contracts, manifests, tests, and evidence were generated specifically for "
-        "Student ID 2124165 (SCM-4166) using standard open-source Python packages (FastAPI, Uvicorn, Pydantic, gRPC, PyJWT, lxml, websockets, httpx, pytest, ReportLab, Pillow).",
+        "<b>Sources, Evidence &amp; AI Disclosure:</b> All application code, contracts, manifests, tests, and evidence were produced for "
+        "Student ID 2124165 (SCM-4166) using standard open-source Python packages (FastAPI, Uvicorn, Pydantic, gRPC, PyJWT, lxml, websockets, httpx, pytest, ReportLab, Pillow). "
+        "Figure 2 is a real headless browser screenshot of /docs; Figures 1 and 3–12 are terminal-style views rendered by script from real captured execution output in <code>evidence/*.log</code>. "
+        "An AI coding assistant (Antigravity / Gemini) was used to help scaffold, test, and document the project, with all tests, containers, and Kubernetes deployments executed and verified locally.",
         styles["Body"],
     ))
 

@@ -122,16 +122,19 @@ docker build -f service_b_availability/Dockerfile -t scm-4166-availability-servi
 docker build -f service_a_loan/Dockerfile -t scm-4166-loan-service:v1.0.0 .
 
 docker run -d --name svc-b --network scm-4166-net scm-4166-availability-service:v1.0.0
-docker run -d --name svc-a --network scm-4166-net -p 8000:8000 -p 127.0.0.1:8001:8001 `
+docker run -d --name svc-a --network scm-4166-net -p 127.0.0.1:8000:8000 -p 127.0.0.1:8001:8001 `
   -e GRPC_TARGET=svc-b:50051 -e JWT_SECRET="$env:JWT_SECRET" scm-4166-loan-service:v1.0.0
 ```
 
-### Kubernetes (kind + kubectl)
+### Kubernetes (`docker-desktop` or `kind` + `kubectl`)
+On this workstation, deployment was executed and verified against Docker Desktop's built-in Kubernetes context (`docker-desktop`, which shares local Docker images directly without `kind load`). If using `kind` instead:
 ```powershell
 kind create cluster --name scm-4166
 kind load docker-image scm-4166-availability-service:v1.0.0 --name scm-4166
 kind load docker-image scm-4166-loan-service:v1.0.0 --name scm-4166
-
+```
+Deploy manifests and runtime Secret:
+```powershell
 kubectl apply -f k8s/namespace.yaml
 kubectl -n scm-4166 create secret generic scm-4166-secrets --from-literal=JWT_SECRET="$env:JWT_SECRET"
 kubectl apply -f k8s/configmap.yaml -f k8s/service-b-deployment.yaml -f k8s/service-b-service.yaml -f k8s/service-a-deployment.yaml -f k8s/service-a-service.yaml
@@ -147,9 +150,11 @@ kubectl -n scm-4166 rollout status deployment/service-a-loan
 ```
 
 ### Automated Pipeline
-- **PowerShell:** `pwsh ci/build_test_deploy.ps1 -Version v1.0.0` (pass `-SkipDockerDeploy` to run validation, proto generation, and tests only)
-- **Bash:** `JWT_SECRET="<secret>" ./ci/build_test_deploy.sh v1.0.0`
-- **Jenkins:** [`ci/Jenkinsfile`](ci/Jenkinsfile)
+- **PowerShell (executed & verified locally):** `.\ci\build_test_deploy.ps1 -Version v1.0.0` (pass `-SkipDockerDeploy` to run validation, proto generation, and tests only; supports both `docker-desktop` and `kind` contexts).
+- **Bash (provided for Linux/macOS/WSL):** `JWT_SECRET="<secret>" ./ci/build_test_deploy.sh v1.0.0`
+- **Jenkins (provided for Jenkins servers, not run locally):** [`ci/Jenkinsfile`](ci/Jenkinsfile)
 
-## 8. Sources & External Libraries
-All application code, contracts, manifests, tests, and scripts were written for this assignment using standard open-source frameworks listed in Section 3 (FastAPI, gRPC, PyJWT, lxml, websockets, pytest). No external sample project code was copied.
+## 8. Sources, Evidence & AI Disclosure
+- **Frameworks & Libraries:** All application code, contracts, manifests, tests, and scripts use standard open-source packages listed in Section 3 (FastAPI, Uvicorn, Pydantic, gRPC, PyJWT, lxml, websockets, httpx, pytest, ReportLab, Pillow). No external sample project code was copied.
+- **Evidence Artifacts:** `evidence/screenshots/02_swagger_ui.png` is a real headless browser screenshot of `/docs`; `01` and `03`–`12` are terminal-style output captures rendered by script (`scripts/capture_evidence.py`, `scripts/capture_ci_and_k8s.py`, `scripts/capture_docker_k8s_live.py`) from real live execution logs saved in `evidence/*.log`.
+- **AI Assistance Disclosure:** An AI coding assistant (Antigravity / Gemini) was used to help scaffold, test, document, and package the implementation for Student ID `2124165`, with all tests, containers, and Kubernetes deployments executed and verified locally on this workstation.

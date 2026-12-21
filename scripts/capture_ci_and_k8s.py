@@ -86,14 +86,23 @@ def main() -> None:
         )
         e9.append(("ok", f"[K8S YAML OK]   {rel:<36} | {summary}"))
 
-    # Local container runtime note (honest status)
+    # Local container runtime note (accurate current status)
     e9.append(("head", "--- Local Container / Cluster Tooling Check ---"))
-    for tool in ("docker", "kind", "kubectl"):
-        rc_t, _ = run_cmd(["where.exe", tool])
+    for tool in ("docker", "kubectl"):
+        rc_t, out_t = run_cmd(["where.exe", tool])
         if rc_t == 0:
-            e9.append(("ok", f"[FOUND] {tool}"))
+            path_line = out_t.splitlines()[0].strip()
+            e9.append(("ok", f"[FOUND] {tool:<8} -> {path_line}"))
         else:
-            e9.append(("warn", f"[NOT INSTALLED] {tool} (requires Docker Desktop / WSL2 Admin setup before live cluster run)"))
+            e9.append(("warn", f"[MISSING] {tool}"))
+    rc_k, out_k = run_cmd(["kubectl", "config", "current-context"])
+    if rc_k == 0 and out_k.strip():
+        e9.append(("ok", f"[KUBE CONTEXT] {out_k.strip()} (Docker Desktop built-in Kubernetes active)"))
+    rc_kind, _ = run_cmd(["where.exe", "kind"])
+    if rc_kind == 0:
+        e9.append(("ok", "[FOUND] kind"))
+    else:
+        e9.append(("info", "[INFO]  kind not installed (using Docker Desktop Kubernetes context directly)"))
 
     e9.append(("head", "--- Git Repository Status & Commit History ---"))
     _, git_log = run_cmd(["git", "log", "--oneline", "--decorate", "-n", "5"])
