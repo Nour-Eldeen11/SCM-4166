@@ -462,7 +462,7 @@ def main() -> None:
         SHOTS_DIR / "12_ci_full_pipeline.png",
         "Figure 12: Output captured by script — full CI/CD pipeline execution (Exit Code 0) deploying versioned images to scm-4166.",
         styles,
-        max_h=8.0 * cm,
+        max_h=7.2 * cm,
     ))
 
     story.append(Paragraph("13. GitHub Repository &amp; Deliverables Index", styles["H1"]))
